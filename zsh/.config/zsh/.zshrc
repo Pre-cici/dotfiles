@@ -1,5 +1,8 @@
 # Fastfetch
-(( $+commands[fastfetch] )) && fastfetch
+if [[ ${KITTY_WINDOW_ID:-} == 1 && -z ${TMUX:-} && -z ${FASTFETCH_SHOWN:-} ]] && (( $+commands[fastfetch] )); then
+  export FASTFETCH_SHOWN=1
+  fastfetch
+fi
 
 # Powerlevel10k instant prompt
 if [[ -r "${XDG_CACHE_HOME}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
@@ -59,7 +62,7 @@ fi
 zstyle ':zim:completion' dumpfile "${XDG_STATE_HOME}/zsh/.zcompdump"
 zstyle ':completion::complete:*' cache-path "${XDG_CACHE_HOME}/zsh/zcompcache"
 zstyle ':zim:*' case-sensitivity insensitive
-zstyle ':zim:git' aliases-prefix 'g'
+zstyle ':zim:git' aliases-prefix 'G'  # capital prefix keeps `gh` free for the GitHub CLI
 zstyle ':zim:input' double-dot-expand yes
 zstyle ':zim:termtitle' format '%1~'
 
@@ -266,7 +269,11 @@ alias nn='NVIM_APPNAME="nvim-normal" nvim'
 alias nv='NVIM_APPNAME="nvim-nvchad" nvim'
 alias leet='nvim +"Leet"'
 
-alias op='opencode --port'
+alias os='opencode service stop'
+alias or='opencode service restart'
+alias op='opencode'
+
+alias s="kitten ssh"
 
 # Obsidian CLI alias
 alias ob='notesmd-cli'
