@@ -41,14 +41,26 @@
         "environment": {
           "ZOTERO_LOCAL": "true"
         }
+      },
+      "agentmemory": {
+        "type": "local",
+        "command": [
+          "/opt/homebrew/bin/node",
+          "/opt/homebrew/lib/node_modules/@agentmemory/agentmemory/dist/standalone.mjs"
+        ],
+        "disabled": false,
+        "environment": {
+          "AGENTMEMORY_TOOLS": "core",
+          "HOME": "/Users/hsp/.local/share/agentmemory/runtime-home"
+        }
       }
     }
   },
   "plugins": [
-    "@cortexkit/opencode-magic-context@latest"
+    "@slkiser/opencode-quota"
   ],
   "compaction": {
-    "auto": false,
+    "auto": true,
     "prune": false
   }
 }
